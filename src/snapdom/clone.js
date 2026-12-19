@@ -84,14 +84,13 @@ export function deepCloneBasic(node) {
     return fallback;
   }
 
-  // 8. Canvas → convert to image
+  // Keep the canvas's CSS layout and copy its full-resolution bitmap separately.
   if (node.tagName === "CANVAS") {
-    const dataURL = node.toDataURL();
-    const img = document.createElement("img");
-    img.src = dataURL;
-    img.width = node.width;
-    img.height = node.height;
-    return img;
+    const canvas = node.cloneNode(false);
+    if (node.width && node.height) {
+      canvas.getContext('2d').drawImage(node, 0, 0);
+    }
+    return canvas;
   }
 
   // 9. Base clone (without children)
