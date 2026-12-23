@@ -28,7 +28,7 @@
   },
   "homepage": "https://ekoopmans.github.io/html2pdf.js/",
   "dependencies": {
-    "dompurify": "^3.3.1",
+    "dompurify": "^3.5.0",
     "html2canvas": "^1.0.0",
     "jspdf": "^4.0.0"
   },
