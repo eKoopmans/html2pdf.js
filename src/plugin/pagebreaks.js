@@ -113,16 +113,18 @@ Worker.prototype.toContainer = function toContainer() {
       }
 
       // Before: Create a padding div to push the element to the next page.
-      if (rules.before) {
+      if (rules.before && clientRect.top % pxPageHeight !== 0) {
         var pad = createElement('div', {style: {
           display: 'block',
           height: pxPageHeight - (clientRect.top % pxPageHeight) + 'px'
         }});
         el.parentNode.insertBefore(pad, el);
+        // A break before the element also moves its bottom edge.
+        if (rules.after) clientRect = el.getBoundingClientRect();
       }
 
       // After: Create a padding div to fill the remaining page.
-      if (rules.after) {
+      if (rules.after && clientRect.bottom % pxPageHeight !== 0) {
         var pad = createElement('div', {style: {
           display: 'block',
           height: pxPageHeight - (clientRect.bottom % pxPageHeight) + 'px'
