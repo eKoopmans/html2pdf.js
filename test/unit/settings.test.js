@@ -77,6 +77,15 @@ describe('settings', function () {
     });
   });
 
+  it('pagebreak.avoid should not insert a blank page before a full-page element', async function () {
+    var pdf = await html2pdf().set({
+      jsPDF: {unit: 'in', format: 'letter'},
+      pagebreak: {avoid: 'section'},
+      html2canvas: {scale: 1, logging: false}
+    }).from('<section style="height: 11in">Full page</section>').toPdf().get('pdf');
+    expect(pdf.getNumberOfPages()).to.equal(1);
+  });
+
   describe('changing pageSize', function () {
     // NOTE: Currently setPageSize() should not be used externally, it's interdependent with the jsPDF setting.
     function makePageSize(unit, k, format, margin) {

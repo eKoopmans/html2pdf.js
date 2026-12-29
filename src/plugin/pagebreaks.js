@@ -103,11 +103,11 @@ Worker.prototype.toContainer = function toContainer() {
       // Avoid: Check if a break happens mid-element.
       if (rules.avoid && !rules.before) {
         var startPage = Math.floor(clientRect.top / pxPageHeight);
-        var endPage = Math.floor(clientRect.bottom / pxPageHeight);
+        var pageBottom = (startPage + 1) * pxPageHeight;
         var nPages = Math.abs(clientRect.bottom - clientRect.top) / pxPageHeight;
 
         // Turn on rules.before if the el is broken and is at most one page long.
-        if (endPage !== startPage && nPages <= 1) {
+        if (clientRect.bottom > pageBottom && nPages <= 1) {
           rules.before = true;
         }
       }
